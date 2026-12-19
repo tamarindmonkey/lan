@@ -189,6 +189,21 @@ services:
 
 # arr suite
 
+  autobrr:
+    image: ghcr.io/autobrr/autobrr:latest
+    container_name: autobrr
+    logging: *default-logging
+    hostname: autobrr
+    user: 1000:1000
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - ${APPDATA}/autobrr/config:/config
+    restart: unless-stopped
+    networks:
+      - proxy
+      - internal
+
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
